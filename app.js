@@ -213,7 +213,7 @@ profesionales = data;
 
 let select = document.getElementById("profesional");
 
-select.innerHTML="";
+select.innerHTML="<option>Seleccione Profesional</option>";
 
 data.forEach(p=>{
 
@@ -248,6 +248,10 @@ return document.getElementById("estado");
 function limpiar(){
 nombreInput().value="";
 fechaInput().value="";
+
+document.getElementById("profesional").selectedIndex = 0;
+document.getElementById("hora").selectedIndex = 0;
+document.getElementById("estado").selectedIndex = 0;
 }
 
 function toggleDark(){
@@ -277,7 +281,7 @@ let y = 40;
 
 turnos.forEach(t=>{
 doc.text(
-`${t.nombre} - ${t.fecha} - ${t.estado}`,
+`${t.nombre} - ${t.fecha} - ${t.estado} - ${t.hora} - ${t.profesional}`,
 20,
 y
 );
