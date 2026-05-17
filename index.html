@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sistema de Turnos PRO</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <button id="btnModoOscuro">🌙 Modo oscuro</button>
+    
+
+<h1>🏥 Sistema de Turnos</h1>
+
+<div class="formulario">
+<input id="nombre" placeholder="Paciente">
+<input type="date" id="fecha">
+<select id="hora">
+<option value="">Seleccione horario</option>
+</select>
+
+<select id="profesional">
+<option>Cargando profesionales...</option>
+</select>
+
+<select id="estado">
+<option value="pendiente">Pendiente</option>
+<option value="confirmado">Confirmado</option>
+<option value="cancelado">Cancelado</option>
+</select>
+
+<button id="btnAgregar">Guardar</button>
+</div>
+
+<input id="buscar" placeholder="Buscar paciente..." oninput="filtrar()">
+
+<select id="filtroEstado" onchange="filtrar()">
+<option value="todos">Todos</option>
+<option value="pendiente">Pendiente</option>
+<option value="confirmado">Confirmado</option>
+<option value="cancelado">Cancelado</option>
+</select>
+
+<h3 id="estadisticas"></h3>
+
+<ul id="listaTurnos"></ul>
+
+<button id="btnExportar">Exportar PDF</button>
+
+
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
